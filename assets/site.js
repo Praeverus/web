@@ -38,6 +38,7 @@
   // Demo signup form: posts to the app (POST /api/demo-signup, CORS-allowed for praeverus.ai), which emails the
   // visitor their demo sign-in. The app first issues a signed timestamp (GET) so it can tell a person from a bot
   // by how long the form was open. No secrets here: the endpoint is public and checks everything itself.
+  var MAIL = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>';
   var FALLBACK_ERROR = "We couldn't set up your demo just now. Please try again in a moment, or email demo@praeverus.com.";
   var form = document.getElementById('demoForm');
   if (form) {
@@ -85,6 +86,7 @@
           title: value('title'),
           phone: value('phone'),
           website: value('_gotcha'),
+          agreedToTerms: data.get('agreedToTerms') === 'on',
           formToken: formToken
         })
       }).then(function (res) {
@@ -95,19 +97,18 @@
           if (body && /reload/i.test(body.message || '')) loadToken();
           return;
         }
-        // The email is the visitor's own input: inserted as text, never as HTML.
+        // A clear message in the panel. The email is the visitor's own input: inserted as text, never as HTML.
         var done = document.createElement('div');
-        done.className = 'mp-form';
-        var status = document.createElement('p');
-        status.className = 'mp-form-status';
-        status.setAttribute('role', 'status');
-        status.appendChild(document.createTextNode('Check your inbox. Your demo link is on its way to '));
-        var strong = document.createElement('strong');
-        strong.textContent = email;
-        status.appendChild(strong);
-        status.appendChild(document.createTextNode('.'));
-        done.appendChild(status);
+        done.className = 'mp-form-done';
+        done.setAttribute('role', 'status');
+        done.setAttribute('tabindex', '-1');
+        done.innerHTML = '<span class="mp-form-done-icon" aria-hidden="true">' + MAIL + '</span>' +
+          '<h3>Check your inbox.</h3>' +
+          '<p>Your demo link is on its way to <strong></strong>.</p>' +
+          '<p class="mp-form-done-note">The email has your sign-in details; you\'ll choose your own password when you first sign in. Nothing there in a few minutes? Check your spam folder, or email demo@praeverus.com.</p>';
+        done.querySelector('strong').textContent = email;
         form.replaceWith(done);
+        done.focus();
       }).catch(function () {
         showError(FALLBACK_ERROR);
       });
