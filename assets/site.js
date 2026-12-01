@@ -71,7 +71,7 @@
       e.preventDefault();
       errorEl.hidden = true;
       button.disabled = true;
-      button.innerHTML = buttonHtml.replace('Unlock the demo', 'Setting up…');
+      button.innerHTML = buttonHtml.replace('Get demo access', 'Setting up…');
       var data = new FormData(form);
       var value = function (k) { return String(data.get(k) || '').trim(); };
       var email = value('email');
