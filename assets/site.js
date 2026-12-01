@@ -75,23 +75,27 @@
       var data = new FormData(form);
       var value = function (k) { return String(data.get(k) || '').trim(); };
       var email = value('email');
+      var payload = {
+        name: value('name'),
+        email: email,
+        firm: value('firm'),
+        title: value('title'),
+        phone: value('phone'),
+        website: value('_gotcha'),
+        agreedToTerms: data.get('agreedToTerms') === 'on'
+      };
+      function send() {
+        payload.formToken = formToken;
+        return fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          return res.json().catch(function () { return null; });
+        });
+      }
 
-      fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: value('name'),
-          email: email,
-          firm: value('firm'),
-          title: value('title'),
-          phone: value('phone'),
-          website: value('_gotcha'),
-          agreedToTerms: data.get('agreedToTerms') === 'on',
-          formToken: formToken
-        })
-      }).then(function (res) {
-        return res.json().catch(function () { return null; });
-      }).then(function (body) {
+      send().then(function (body) {
         if (!body || body.ok !== true) {
           showError(body && body.message);
           if (body && /reload/i.test(body.message || '')) loadToken();
@@ -105,10 +109,30 @@
         done.innerHTML = '<span class="mp-form-done-icon" aria-hidden="true">' + MAIL + '</span>' +
           '<h3>Check your inbox.</h3>' +
           '<p>Your demo link is on its way to <strong></strong>.</p>' +
-          '<p class="mp-form-done-note">The email has your sign-in details; you\'ll choose your own password when you first sign in. Nothing there in a few minutes? Check your spam folder, or email demo@praeverus.com.</p>';
+          '<p class="mp-form-done-note">Check your inbox for an email from demo@app.praeverus.com; if it\'s not there in a few minutes, check spam or your firm\'s quarantine.</p>' +
+          '<p class="mp-form-done-note"><button type="button" class="mp-form-resend">Resend the email</button> <span class="mp-form-resend-status" role="status"></span></p>';
         done.querySelector('strong').textContent = email;
         form.replaceWith(done);
         done.focus();
+
+        // Resend: the same details again with a fresh form token. The server re-sends (a new temporary password if the
+        // demo was never signed in to) and applies its own rate limits; here, one resend a minute.
+        var resend = done.querySelector('.mp-form-resend');
+        var status = done.querySelector('.mp-form-resend-status');
+        resend.addEventListener('click', function () {
+          resend.disabled = true;
+          status.textContent = 'Sending…';
+          loadToken()
+            .then(function () { return new Promise(function (r) { setTimeout(r, 3500); }); })
+            .then(send)
+            .then(function (b) {
+              status.textContent = b && b.ok === true
+                ? 'Sent again. It can take a few minutes to arrive.'
+                : (b && b.message) || FALLBACK_ERROR;
+            })
+            .catch(function () { status.textContent = FALLBACK_ERROR; })
+            .then(function () { setTimeout(function () { resend.disabled = false; }, 60000); });
+        });
       }).catch(function () {
         showError(FALLBACK_ERROR);
       });
