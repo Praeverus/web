@@ -1,0 +1,428 @@
+/* Trust Center pages (/trust/, /trust/dpa/). Loaded after styles.css; reuses its colours and mp- layout classes. */
+
+/* Self-hosted fonts (SIL OFL 1.1, licences in assets/fonts/): the trust pages make no third-party requests. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/assets/fonts/inter-latin.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url(/assets/fonts/source-serif-4-latin.woff2) format("woff2");
+}
+
+.trust {
+  --trust-firm: #3a4754;
+  --trust-wall: var(--marketing-gold);
+  --trust-subnav-h: 48px;
+}
+/* A menu link lands its section's heading 16px below the pinned bars (site header + section links). */
+.trust main section[id] {
+  --trust-sec-pt: 48px;
+  padding-top: var(--trust-sec-pt);
+  scroll-margin-top: calc(var(--mp-header-h, 88px) + var(--trust-subnav-h) + 16px - var(--trust-sec-pt));
+}
+@media (max-width: 640px) {
+  .trust main section[id] {
+    --trust-sec-pt: 32px;
+  }
+}
+.trust main a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.trust main a:hover {
+  color: var(--navy);
+}
+
+/* In-page section links, under the site header */
+.trust-subnav {
+  position: sticky;
+  top: var(--mp-header-h);
+  z-index: 30;
+  background: var(--marketing-paper);
+  border-bottom: 1px solid var(--border);
+}
+.trust-subnav .mp-container {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  height: var(--trust-subnav-h);
+  align-items: center;
+  scrollbar-width: none;
+}
+.trust-subnav a {
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.trust-subnav a:hover {
+  color: var(--navy);
+}
+
+/* Hero */
+.trust-hero {
+  background: var(--marketing-ink);
+  color: var(--marketing-light);
+  padding: 72px 0 80px;
+}
+.trust-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 56px;
+  align-items: center;
+}
+.trust-kicker {
+  color: var(--marketing-gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.trust-hero h1 {
+  font-size: 52px;
+  line-height: 1.08;
+  margin: 18px 0 20px;
+}
+.trust-lead {
+  color: var(--marketing-muted);
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 60ch;
+}
+.trust-fig {
+  background: var(--marketing-panel);
+  border: 1px solid var(--marketing-rule);
+  border-radius: 6px;
+  padding: 24px;
+  color: var(--marketing-light);
+}
+.trust-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Sections */
+.trust-section:nth-of-type(even) {
+  background: var(--secondary);
+}
+.trust-section > .mp-container > h2 {
+  max-width: 760px;
+}
+.trust .mp-section .trust-muted {
+  color: var(--muted-foreground);
+  max-width: 720px;
+}
+.trust-section h3 {
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--navy);
+}
+.trust-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 24px;
+}
+
+/* Commitments */
+.trust-commitments {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 32px 40px;
+  margin-top: 40px;
+}
+.trust-commitments > div {
+  border-top: 2px solid var(--gold);
+  padding-top: 18px;
+}
+.trust-commitments p {
+  margin: 8px 0 10px;
+}
+.trust-commitments a {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Controls and disclosure lists */
+.trust-areas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+.trust-card ul {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.trust-card li {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.6;
+}
+#disclosure .trust-areas {
+  margin: 28px 0 24px;
+}
+
+/* Status badges */
+.trust-status {
+  display: inline-block;
+  flex: none;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 6px 10px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+.trust-status-verified {
+  background: var(--navy);
+  color: var(--navy-foreground);
+}
+.trust-status-pending {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border-color: var(--gold);
+}
+.trust-status-request {
+  background: transparent;
+  color: var(--navy);
+  border-color: var(--border);
+}
+.trust-muted .trust-status {
+  vertical-align: 1px;
+}
+
+/* Compliance */
+.trust-compliance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 24px;
+  margin-top: 8px;
+}
+.trust-compliance h3 {
+  margin-bottom: 12px;
+}
+.trust-compliance p {
+  margin-top: 12px;
+}
+
+/* Tables */
+.trust-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 32px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.trust-table th,
+.trust-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.trust-table th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.trust-table td b {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* FAQ */
+.trust details {
+  border-top: 1px solid var(--border);
+  padding: 18px 0;
+  max-width: 860px;
+}
+.trust details:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.trust summary {
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--navy);
+}
+.trust summary:focus-visible {
+  outline: 2px solid var(--marketing-gold);
+  outline-offset: 4px;
+}
+.trust details p {
+  margin: 10px 0 0;
+  max-width: 760px;
+}
+
+/* Contact */
+.trust-contact {
+  background: var(--marketing-ink);
+  color: var(--marketing-light);
+}
+.trust-contact p {
+  color: var(--marketing-muted);
+}
+.trust main .trust-contact a {
+  color: var(--marketing-gold);
+}
+.trust-updated {
+  background: var(--marketing-ink);
+  color: var(--marketing-muted);
+  font-size: 11px;
+  padding: 0 0 40px;
+}
+
+/* DPA document */
+.trust-doc {
+  padding: 56px 0 96px;
+}
+.trust-doc .mp-container {
+  max-width: 780px;
+}
+.trust-doc h1 {
+  font-size: 44px;
+  line-height: 1.1;
+  color: var(--navy);
+  margin: 24px 0 8px;
+}
+.trust-doc h2 {
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--navy);
+  margin: 40px 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.trust-doc p,
+.trust-doc li {
+  font-size: 15px;
+  line-height: 1.75;
+}
+.trust-doc p {
+  margin: 0 0 12px;
+}
+.trust-doc ol {
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+.trust-doc li {
+  margin: 6px 0;
+}
+.trust-doc li p {
+  margin: 0;
+}
+.trust-doc strong {
+  font-weight: 600;
+  color: var(--navy);
+}
+.trust-doc .trust-muted {
+  color: var(--muted-foreground);
+}
+.trust-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 24px 0 32px;
+  padding: 16px 0;
+  border-block: 1px solid var(--border);
+  font-size: 13px;
+}
+.trust .trust-toc a {
+  color: var(--navy);
+  text-decoration: none;
+}
+.trust .trust-toc a:hover {
+  color: var(--gold);
+}
+.trust-back {
+  font-size: 13px;
+  font-weight: 600;
+}
+.trust-scroll {
+  overflow-x: auto;
+}
+.trust-doc .trust-table {
+  margin: 12px 0 0;
+}
+
+@media (max-width: 850px) {
+  .trust-hero-grid,
+  .trust-areas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trust-hero {
+    padding: 48px 0 56px;
+  }
+  .trust-hero h1 {
+    font-size: 40px;
+  }
+}
+
+/* Narrow screens: table rows become stacked label/value pairs */
+@media (max-width: 600px) {
+  .trust-hero h1,
+  .trust-doc h1 {
+    font-size: 34px;
+  }
+  .trust-section h3,
+  .trust summary {
+    font-size: 17px;
+  }
+  .trust-card {
+    padding: 18px;
+  }
+  .trust-card li {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .trust-table thead {
+    display: none;
+  }
+  .trust-table tr {
+    display: grid;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .trust-table td {
+    display: flow-root;
+    border: 0;
+    padding: 3px 0 3px 8em;
+  }
+  .trust-table td::before {
+    content: attr(data-l);
+    float: left;
+    width: 7.5em;
+    margin-left: -8em;
+    color: var(--muted-foreground);
+    font-size: 12px;
+  }
+  .trust-doc .trust-table td {
+    padding-left: 0;
+  }
+  .trust-doc .trust-table td::before {
+    float: none;
+    display: block;
+    margin: 0;
+    width: auto;
+  }
+}
