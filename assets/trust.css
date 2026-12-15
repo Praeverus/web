@@ -21,8 +21,16 @@
   --trust-wall: var(--marketing-gold);
   --trust-subnav-h: 48px;
 }
-html:has(.trust) {
-  scroll-padding-top: calc(var(--mp-header-h, 88px) + var(--trust-subnav-h, 48px) + 16px);
+/* A menu link lands its section's heading 16px below the pinned bars (site header + section links). */
+.trust main section[id] {
+  --trust-sec-pt: 48px;
+  padding-top: var(--trust-sec-pt);
+  scroll-margin-top: calc(var(--mp-header-h, 88px) + var(--trust-subnav-h) + 16px - var(--trust-sec-pt));
+}
+@media (max-width: 640px) {
+  .trust main section[id] {
+    --trust-sec-pt: 32px;
+  }
 }
 .trust main a {
   color: var(--gold);
