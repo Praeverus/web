@@ -358,6 +358,18 @@
   font-size: 13px;
   font-weight: 600;
 }
+.trust-doc [id] {
+  scroll-margin-top: calc(var(--mp-header-h, 88px) + 16px);
+}
+.trust-versions {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.trust-versions [aria-current] {
+  font-weight: 600;
+  color: var(--navy);
+}
 .trust-scroll {
   overflow-x: auto;
 }
